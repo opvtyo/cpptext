@@ -58,7 +58,7 @@ void AlchemyWorkshop::SearchByIngredient(string ingredient) const {
     }
 }
 
-void AlchemyWorkshop::OpenMenu() {
+void AlchemyWorkshop::OpenMenu(Inventory<Item>& inventory) {
     int choice;
     string keyword;
 
@@ -67,6 +67,8 @@ void AlchemyWorkshop::OpenMenu() {
         cout << "1. 전체 레시피 보기" << endl;
         cout << "2. 포션 이름으로 검색" << endl;
         cout << "3. 재료로 검색" << endl;
+        cout << "4. HP포션 지급" << endl;
+        cout << "5. MP포션 지급" << endl;
         cout << "0. 돌아가기" << endl;
         cout << "\n선택: ";
         cin >> choice;
@@ -87,6 +89,27 @@ void AlchemyWorkshop::OpenMenu() {
             cin >> keyword;
             SearchByIngredient(keyword);
             break;
+
+        case 4:
+            if (DispensePotion("HP포션")) {
+                Item potion;
+                potion.name = "HP포션";
+                potion.price = 50;
+
+                inventory.AddItem(potion);
+            }
+            break;
+
+        case 5:
+            if (DispensePotion("MP포션")) {
+                Item potion;
+                potion.name = "MP포션";
+                potion.price = 50;
+
+                inventory.AddItem(potion);
+            }
+            break;
+
 
         case 0:
             return;

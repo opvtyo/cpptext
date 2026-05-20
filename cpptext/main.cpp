@@ -153,7 +153,7 @@ int main() {
             break;
         
         case 3:
-            workshop.OpenMenu();
+            workshop.OpenMenu(inventory);
             break;
 
         case 0:

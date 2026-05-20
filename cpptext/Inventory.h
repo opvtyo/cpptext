@@ -27,6 +27,26 @@ public:
         }
     }
 
+    Inventory& operator=(const Inventory& other) {
+        if (this == &other) {
+            return *this;
+        }
+
+        delete[] pItems_;
+
+        capacity_ = other.capacity_;
+        size_ = other.size_;
+
+        pItems_ = new T[capacity_];
+
+        for (int i = 0; i < size_; i++) {
+            pItems_[i] = other.pItems_[i];
+        }
+
+        return *this;
+    }
+
+
     ~Inventory() {
         delete[] pItems_;
     }
@@ -95,6 +115,8 @@ public:
             pItems_[i].PrintInfo();
         }
     }
+
+
 
     void SortItems() {
         sort(pItems_, pItems_ + size_, [](const T& a, const T& b) {

@@ -3,6 +3,10 @@
 #include <string>
 #include <vector>
 #include <map>
+
+#include "Inventory.h"
+#include "Item.h"
+
 using namespace std;
 
 struct PotionRecipe {
@@ -34,5 +38,5 @@ public:
     void ReturnPotion(string name);
     int GetStock(string name) const;
 
-    void OpenMenu();
+    void OpenMenu(Inventory<Item>& inventory);
 };
